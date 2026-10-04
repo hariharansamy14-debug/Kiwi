@@ -49,12 +49,26 @@ build_pkg runtime              runtime/kernel -+ -std
 build_pkg kiwi/kernel/arch/x86_64 kernel/arch/x86_64
 build_pkg kiwi/drivers/serial  drivers/serial
 build_pkg kiwi/kernel/klog     kernel/klog
+build_pkg kiwi/kernel/cpu      kernel/cpu
+build_pkg kiwi/drivers/pic     drivers/pic
+build_pkg kiwi/drivers/pit     drivers/pit
+build_pkg kiwi/kernel/timer    kernel/timer
+build_pkg kiwi/kernel/interrupts kernel/interrupts
 build_pkg main                 kernel/main
 
 echo "[2/5] linking Go image"
 GO_TEXT=0x200000
 "$TOOLS/link" -o "$B/go.elf" -importcfg "$B/importcfg" \
     -buildmode=exe -w -T $GO_TEXT -E _rt0_kiwi "$B/main.a"
+
+# Guard: package-level dynamic initialisers create "..inittask" symbols that only
+# the real Go runtime executes. Kiwi runs none, so such an initialiser would be
+# silently skipped. Static (constant) initialisers are fine. Fail loudly instead.
+if "$TOOLS/nm" "$B/go.elf" | grep -q '\.\.inittask'; then
+  echo "ERROR: dynamic package initialisation detected (would never run):" >&2
+  "$TOOLS/nm" "$B/go.elf" | grep '\.\.inittask' >&2
+  exit 1
+fi
 
 echo "[3/5] extracting flat Go image"
 objcopy -O binary "$B/go.elf" "$B/go.bin"

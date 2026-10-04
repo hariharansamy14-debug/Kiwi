@@ -11,6 +11,9 @@ import (
 // Print writes s to the console.
 func Print(s string) { serial.WriteString(s) }
 
+// Char writes a single byte.
+func Char(b byte) { serial.WriteByte(b) }
+
 // Println writes s followed by a newline.
 func Println(s string) {
 	serial.WriteString(s)
@@ -35,6 +38,14 @@ func Hex(v uint64) {
 	for n > 0 {
 		n--
 		serial.WriteByte(buf[n])
+	}
+}
+
+// Hex64 writes v as exactly 16 hex digits (fixed width, for register dumps).
+func Hex64(v uint64) {
+	serial.WriteString("0x")
+	for shift := 60; shift >= 0; shift -= 4 {
+		serial.WriteByte(hexDigits[(v>>uint(shift))&0xF])
 	}
 }
 
