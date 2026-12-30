@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # Kiwi Kernel build script (Linux / WSL2).
 #
 # Why not plain `go build`?  The stock Go runtime assumes an OS underneath it.
@@ -41,8 +42,8 @@ if [[ "$GOHOSTOS" == "windows" ]]; then
   # Forward GOOS/GOARCH across the WSL2 -> Windows .exe boundary.
   GO_ENV=(env WSLENV=GOOS:GOARCH GOOS=linux GOARCH=amd64)
 else
-  PACK=("$TOOLS/pack")
-  NM=("$TOOLS/nm")
+  PACK=(go tool pack)
+  NM=(go tool nm)
 fi
 B=build
 mkdir -p "$B"
