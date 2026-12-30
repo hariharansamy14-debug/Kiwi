@@ -34,7 +34,7 @@ winpath() {
     printf '%s' "$1"
   fi
 }
-GO_ENV=(GOOS=linux GOARCH=amd64)
+GO_ENV=(env GOOS=linux GOARCH=amd64)
 if [[ "$GOHOSTOS" == "windows" ]]; then
   EXE=".exe"
   PACK=(go.exe tool pack)
