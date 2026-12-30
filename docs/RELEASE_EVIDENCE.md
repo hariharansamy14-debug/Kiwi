@@ -25,6 +25,7 @@ Environment: Windows 11, WSL2 (Ubuntu), GNU Make 4.3, GNU Binutils 2.42, Windows
 | Neutrality check | `./scripts/check-neutrality.sh` (WSL2) | **PASS** (`PASS: no vendor/AI references`) |
 | QEMU integration suite | `./scripts/test-qemu.sh` (WSL2, QEMU 8.2.2 TCG) | **PASS** (`17/17` cases) |
 | `test=dfstack` | `timeout 5 qemu-system-x86_64 -accel tcg -m 128M -kernel build/kiwi.bin -append test=dfstack ...` | **BLOCKED** (QEMU 8.2.2 TCG core dump: `ERROR:system/cpus.c:504:qemu_mutex_lock_iothread_impl: assertion failed: (!qemu_mutex_iothread_locked())`) |
+| Remote GitHub Actions CI | Run `52714713956` (`5783fdeb912c2833905ebb311cbc1b25bd0d70a9`) | **PASS** (`host-tests`: success, `qemu-kernel`: success — `https://github.com/hariharansamy14-debug/Kiwi/actions/runs/52714713956`) |
 
 ## Key New QEMU Evidence
 
@@ -43,7 +44,7 @@ Environment: Windows 11, WSL2 (Ubuntu), GNU Make 4.3, GNU Binutils 2.42, Windows
 | D — Real user-space execution & lifecycle | **PASS** | Static ELF64 `init` and `fault` execute in ring 3, `soak` runs 50 lifecycles with 0 leaks |
 | E — Declared production-target functionality | **PASS** | Matches single-core QEMU/Multiboot/in-memory-VFS target in `PRODUCTION_TARGET.md` |
 | F — Scheduler & reliability validation | **BLOCKED** | Real `SwitchContext` scheduler (`test=sched`) and 50-process soak (`test=soak`) pass; `test=dfstack` remains blocked by QEMU 8.2.2 TCG internal assertion |
-| G — Release reproducibility & remote CI | **PENDING/BLOCKED** | Updated after push to `https://github.com/hariharansamy14-debug/Kiwi` and observing remote GitHub Actions |
+| G — Release reproducibility & remote CI | **PASS** | Byte-for-byte reproducible SHA-256 across rebuilds (`EE3FE98E238EF0019AC5CD54B0BAA2A0AC3EA920CBA0576511AF49326E39CB82`); GitHub Actions run `52714713956` on commit `5783fdeb912c2833905ebb311cbc1b25bd0d70a9` passed both `host-tests` and `qemu-kernel` (`https://github.com/hariharansamy14-debug/Kiwi/actions/runs/52714713956`) |
 | H — Independent security review & deployment validation | **BLOCKED** | No external security review or physical-hardware validation performed |
 
-**Release Decision:** **3. Stable release candidate ready for validation** (not production-qualified while Gates F, G, and H remain open).
+**Release Decision:** **3. Stable release candidate ready for validation** (not production-qualified while Gates F and H remain open).
