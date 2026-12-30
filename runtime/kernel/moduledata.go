@@ -34,6 +34,7 @@ type moduledata struct {
 	types, etypes         uintptr
 	rodata                uintptr
 	gofunc                uintptr
+	epclntab              uintptr // added in newer Go toolchains (present in 1.26.3)
 
 	textsectmap  []uintptr
 	typelinks    []int32

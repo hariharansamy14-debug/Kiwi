@@ -15,6 +15,7 @@ import (
 	arch "kiwi/kernel/arch/x86_64"
 	"kiwi/kernel/cpu"
 	"kiwi/kernel/klog"
+	"kiwi/kernel/syscall"
 	"kiwi/kernel/timer"
 )
 
@@ -38,27 +39,55 @@ type idtEntry struct {
 }
 
 const (
-	numVectors   = 256
+	numVectors    = 256
 	gateInterrupt = 0x8E // present, DPL0, 64-bit interrupt gate (clears IF)
-	irqBase      = 32
-	stubCount    = 48 // vectors with a stub: 0..31 exceptions, 32..47 PIC IRQs
+	gateSyscall   = 0xEE // present, DPL3, 64-bit interrupt gate (clears IF)
+	irqBase       = 32
+	stubCount     = 129 // vectors 0..128; 128 is the syscall entry
 )
 
 var (
-	idt   [numVectors]idtEntry
-	depth uint64 // >0 while executing inside a handler (single CPU for now)
+	idt      [numVectors]idtEntry
+	depth    uint64  // >0 while executing inside a handler (single CPU for now)
+	kernelG0 uintptr // Go runtime g0 address restored to R14 on trap entry
+	smapOn   uint64  // >0 when CR4.SMAP is enabled (triggers CLAC on trap entry)
 )
+
+// SetSMAPEnabled enables CLAC on interrupt/syscall entry once CR4.SMAP is active.
+func SetSMAPEnabled(on bool) {
+	if on {
+		smapOn = 1
+	} else {
+		smapOn = 0
+	}
+}
+
+// SetKernelG0 configures the g0 pointer restored to R14 by isrCommon before
+// entering Go handlers (required when transitioning from ring 3).
+func SetKernelG0(addr uintptr) { kernelG0 = addr }
+
+// GateTypeAttr returns the type/attribute byte configured for an IDT vector.
+func GateTypeAttr(vec uint64) uint8 {
+	if vec >= numVectors {
+		return 0
+	}
+	return idt[vec].typeAttr
+}
 
 // ISRAddr returns the entry address of the assembly stub for a vector.
 func ISRAddr(vec uint64) uintptr
 
 func setGate(vec uint64, ist uint8) {
 	addr := uint64(ISRAddr(vec))
+	typeAttr := uint8(gateInterrupt)
+	if vec == 128 {
+		typeAttr = gateSyscall
+	}
 	idt[vec] = idtEntry{
 		offsetLow:  uint16(addr),
 		selector:   cpu.SelKernelCode,
 		ist:        ist,
-		typeAttr:   gateInterrupt,
+		typeAttr:   typeAttr,
 		offsetMid:  uint16(addr >> 16),
 		offsetHigh: uint32(addr >> 32),
 	}
@@ -88,6 +117,10 @@ func TestBreakGate(vec uint64) { idt[vec].typeAttr &^= 0x80 }
 // InInterrupt reports whether the CPU is currently inside an interrupt handler.
 func InInterrupt() bool { return depth > 0 }
 
+// ResetDepth clears interrupt nesting depth right before unwinding out of an
+// interrupt/syscall handler via arch.ReturnFromUser.
+func ResetDepth() { depth = 0 }
+
 var exceptionNames = [32]string{
 	"#DE Divide Error", "#DB Debug", "NMI", "#BP Breakpoint",
 	"#OF Overflow", "#BR Bound Range", "#UD Invalid Opcode", "#NM Device Not Available",
@@ -102,12 +135,28 @@ var exceptionNames = [32]string{
 // trapDispatch is called from isrCommon on the kernel stack (or IST stack).
 func trapDispatch(f *TrapFrame) {
 	depth++
-	if f.Vector >= irqBase {
+	if f.Vector == 128 {
+		f.RAX = syscall.Dispatch(f.RAX, f.RBX, f.RCX, f.RDX, f.RSI, f.RDI, f.R8)
+	} else if f.Vector >= irqBase {
 		handleIRQ(f)
 	} else if f.Vector == 3 {
 		klog.Print("exception: #BP breakpoint at rip=")
 		klog.Hex64(f.RIP)
 		klog.Print(" (resuming)\n")
+	} else if f.CS&3 == 3 && arch.UserActive() {
+		klog.Print("user: fault vec=")
+		klog.Dec(f.Vector)
+		klog.Print(" ")
+		klog.Print(exceptionNames[f.Vector&31])
+		klog.Print(" rip=")
+		klog.Hex64(f.RIP)
+		if f.Vector == 14 {
+			klog.Print(" cr2=")
+			klog.Hex64(arch.ReadCR2())
+		}
+		klog.Print(" (terminating process)\n")
+		depth = 0
+		arch.ReturnFromUser(128+f.Vector, f.Vector, true)
 	} else {
 		fatalException(f)
 	}

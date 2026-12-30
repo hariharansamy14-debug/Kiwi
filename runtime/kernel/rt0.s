@@ -43,6 +43,12 @@ TEXT ·rtOutb(SB),NOSPLIT,$0-3
 	OUTB
 	RET
 
+// func g0Addr() uintptr
+TEXT ·g0Addr(SB),NOSPLIT,$0-8
+	LEAQ	·g0(SB), AX
+	MOVQ	AX, ret+0(FP)
+	RET
+
 // func rtHalt()
 TEXT ·rtHalt(SB),NOSPLIT,$0-0
 	CLI
@@ -95,6 +101,12 @@ TEXT runtime·gcWriteBarrier2<ABIInternal>(SB),NOSPLIT|NOFRAME,$0
 TEXT runtime·gcWriteBarrier3<ABIInternal>(SB),NOSPLIT|NOFRAME,$0
 	CALL	·rtHalt(SB)
 TEXT runtime·gcWriteBarrier4<ABIInternal>(SB),NOSPLIT|NOFRAME,$0
+	CALL	·rtHalt(SB)
+
+// Go 1.24+ emits calls to runtime.panicBounds on bounds-check failures.
+// Kiwi has no recover(), so report immediately on COM1 and halt.
+TEXT runtime·panicBounds<ABIInternal>(SB),NOSPLIT|NOFRAME,$0
+	CALL	·panicBoundsFatal<ABIInternal>(SB)
 	CALL	·rtHalt(SB)
 
 // Boot-time data: a fake "g", its TLS slot, and the initial kernel stack.

@@ -40,6 +40,117 @@ TEXT ·Ltr(SB),NOSPLIT,$0-2
 	LTR	AX
 	RET
 
+// func EnterUserMode(entry, userStack uintptr)
+// func SwitchContext(oldRSP *uintptr, newRSP uintptr)
+// Cooperative kernel context switch preserving System V / Go callee-saved
+// integer registers (RBX, RBP, R12, R13, R14, R15).
+// Contract: newRSP must point to a frame previously saved by SwitchContext
+// (or identically initialized with [R15, R14, R13, R12, RBP, RBX, RIP]).
+TEXT ·SwitchContext(SB),NOSPLIT|NOFRAME,$0-16
+	MOVQ	oldRSP+0(FP), AX
+	MOVQ	newRSP+8(FP), CX
+	PUSHQ	BX
+	PUSHQ	BP
+	PUSHQ	R12
+	PUSHQ	R13
+	PUSHQ	R14
+	PUSHQ	R15
+	MOVQ	SP, 0(AX)
+	MOVQ	CX, SP
+	POPQ	R15
+	POPQ	R14
+	POPQ	R13
+	POPQ	R12
+	POPQ	BP
+	POPQ	BX
+	RET
+
+TEXT ·EnterUserMode(SB),NOSPLIT|NOFRAME,$0-16
+	MOVQ	entry+0(FP), AX
+	MOVQ	userStack+8(FP), CX
+	MOVW	$0x2B, DX                // SelUserData (0x28) | RPL3
+	MOVW	DX, DS
+	MOVW	DX, ES
+	PUSHQ	DX                       // user SS
+	PUSHQ	CX                       // user RSP
+	PUSHQ	$0x202                   // user RFLAGS (IF=1)
+	MOVW	$0x33, DX                // SelUserCode (0x30) | RPL3
+	PUSHQ	DX                       // user CS
+	PUSHQ	AX                       // user RIP
+	IRETQ
+
+// func EnterUserCall(entry, userStack uintptr) (exitCode uint64, faultVec uint64, faulted bool)
+TEXT ·EnterUserCall(SB),NOSPLIT|NOFRAME,$0-33
+	MOVQ	entry+0(FP), AX
+	MOVQ	userStack+8(FP), CX
+	PUSHQ	BX
+	PUSHQ	BP
+	PUSHQ	R12
+	PUSHQ	R13
+	PUSHQ	R14
+	PUSHQ	R15
+	PUSHFQ
+	MOVQ	SP, userRetSP<>(SB)
+	MOVQ	$1, userActive<>(SB)
+	MOVW	$0x2B, DX                // SelUserData (0x28) | RPL3
+	MOVW	DX, DS
+	MOVW	DX, ES
+	PUSHQ	DX                       // user SS
+	PUSHQ	CX                       // user RSP
+	PUSHQ	$0x202                   // user RFLAGS (IF=1)
+	MOVW	$0x33, DX                // SelUserCode (0x30) | RPL3
+	PUSHQ	DX                       // user CS
+	PUSHQ	AX                       // user RIP
+	IRETQ
+
+// func ReturnFromUser(exitCode uint64, faultVec uint64, faulted bool)
+TEXT ·ReturnFromUser(SB),NOSPLIT|NOFRAME,$0-17
+	MOVQ	userActive<>(SB), AX
+	TESTQ	AX, AX
+	JZ	rfuHalt
+	MOVQ	exitCode+0(FP), R8
+	MOVQ	faultVec+8(FP), R9
+	MOVB	faulted+16(FP), R10
+	MOVQ	$0, userActive<>(SB)
+	MOVW	$0x10, AX                // cpu.SelKernelData
+	MOVW	AX, DS
+	MOVW	AX, ES
+	MOVQ	userRetSP<>(SB), SP
+	MOVQ	0(SP), AX                // saved RFLAGS (restore IF only)
+	TESTQ	$0x200, AX
+	JZ	rfuNoIF
+	STI
+	JMP	rfuRest
+rfuNoIF:
+	CLI
+rfuRest:
+	MOVQ	8(SP), R15
+	MOVQ	16(SP), R14
+	MOVQ	24(SP), R13
+	MOVQ	32(SP), R12
+	MOVQ	40(SP), BP
+	MOVQ	48(SP), BX
+	ADDQ	$56, SP
+	XORPS	X15, X15                 // Go ABIInternal zero register
+	MOVQ	R8, 24(SP)               // EnterUserCall return: exitCode
+	MOVQ	R9, 32(SP)               // EnterUserCall return: faultVec
+	MOVB	R10, 40(SP)              // EnterUserCall return: faulted
+	RET
+rfuHalt:
+	CLI
+	HLT
+	JMP	rfuHalt
+
+// func UserActive() bool
+TEXT ·UserActive(SB),NOSPLIT,$0-1
+	MOVQ	userActive<>(SB), AX
+	TESTQ	AX, AX
+	SETNE	ret+0(FP)
+	RET
+
+GLOBL userRetSP<>(SB), NOPTR, $8
+GLOBL userActive<>(SB), NOPTR, $8
+
 // func ReadCR0() uint64 / ReadCR2 / ReadCR3 / ReadCR4
 TEXT ·ReadCR0(SB),NOSPLIT,$0-8
 	MOVQ	CR0, AX
@@ -56,6 +167,38 @@ TEXT ·ReadCR3(SB),NOSPLIT,$0-8
 TEXT ·ReadCR4(SB),NOSPLIT,$0-8
 	MOVQ	CR4, AX
 	MOVQ	AX, ret+0(FP)
+	RET
+
+// func WriteCR4(val uint64)
+TEXT ·WriteCR4(SB),NOSPLIT,$0-8
+	MOVQ	val+0(FP), AX
+	MOVQ	AX, CR4
+	RET
+
+// func Stac() / Clac()  -- caller must ensure CPUID SMAP support first.
+TEXT ·Stac(SB),NOSPLIT,$0-0
+	BYTE	$0x0F; BYTE	$0x01; BYTE	$0xCB
+	RET
+TEXT ·Clac(SB),NOSPLIT,$0-0
+	BYTE	$0x0F; BYTE	$0x01; BYTE	$0xCA
+	RET
+
+// func ReadMSR(msr uint32) uint64
+TEXT ·ReadMSR(SB),NOSPLIT,$0-16
+	MOVL	msr+0(FP), CX
+	RDMSR
+	SHLQ	$32, DX
+	ORQ	DX, AX
+	MOVQ	AX, ret+8(FP)
+	RET
+
+// func WriteMSR(msr uint32, val uint64)
+TEXT ·WriteMSR(SB),NOSPLIT,$0-16
+	MOVL	msr+0(FP), CX
+	MOVQ	val+8(FP), AX
+	MOVQ	AX, DX
+	SHRQ	$32, DX
+	WRMSR
 	RET
 
 // func Cpuid(leaf, sub uint32) (a, b, c, d uint32)

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Generates kernel/interrupts/isr_stubs_amd64.s (vectors 0..47).
+# Generates kernel/interrupts/isr_stubs_amd64.s (vectors 0..128).
 # Go's assembler has no token pasting, so the per-vector stubs are generated.
 # Re-run after changing the vector count:  ./tools/genisr.sh
 cd "$(dirname "$0")/.."
 OUT=kernel/interrupts/isr_stubs_amd64.s
-N=48
+N=129
 # Vectors for which the CPU pushes an error code itself.
 HAS_ERR=" 8 10 11 12 13 14 17 21 29 30 "
 {

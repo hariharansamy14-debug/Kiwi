@@ -24,6 +24,12 @@ func BootMagic() uint64 { return bootMagic }
 // BootInfo returns the physical address of the Multiboot info structure.
 func BootInfo() uintptr { return uintptr(bootInfo) }
 
+// G0Addr returns the address of the static fake g0 used for Go ABIInternal.
+// Interrupt entry restores R14 to this value before entering Go code.
+func G0Addr() uintptr { return g0Addr() }
+
+func g0Addr() uintptr
+
 //go:linkname main_main main.main
 func main_main()
 
@@ -71,6 +77,7 @@ func panicshift()                      { Fatal("negative shift amount") }
 func panicnil()                        { Fatal("nil dereference") }
 func panicmakeslicelen()               { Fatal("makeslice: len out of range") }
 func panicunsafeslicelen()             { Fatal("unsafe.Slice: len out of range") }
+func panicBoundsFatal()                { Fatal("bounds check out of range") }
 
 // writeBarrier must exist because compiled code tests writeBarrier.enabled
 // before storing pointers. It stays zero forever: Kiwi has no GC.
@@ -82,10 +89,38 @@ var writeBarrier struct {
 	alignme uint64
 }
 
+// wbZero and wbMove are only emitted behind writeBarrier.enabled checks.
+// Because Kiwi has no GC, they are unreachable; trap loudly if ever entered.
+func wbZero(typ unsafe.Pointer, dst unsafe.Pointer) { Fatal("wbZero unreachable (no GC)") }
+func wbMove(typ unsafe.Pointer, dst, src unsafe.Pointer) {
+	Fatal("wbMove unreachable (no GC)")
+}
+
 // memequal backs string and array comparison.
 func memequal(a, b unsafe.Pointer, size uintptr) bool {
 	for i := uintptr(0); i < size; i++ {
 		if *(*byte)(unsafe.Add(a, i)) != *(*byte)(unsafe.Add(b, i)) {
+			return false
+		}
+	}
+	return true
+}
+
+func memequal0(p, q unsafe.Pointer) bool  { return true }
+func memequal8(p, q unsafe.Pointer) bool  { return *(*uint8)(p) == *(*uint8)(q) }
+func memequal16(p, q unsafe.Pointer) bool { return *(*uint16)(p) == *(*uint16)(q) }
+func memequal32(p, q unsafe.Pointer) bool { return *(*uint32)(p) == *(*uint32)(q) }
+func memequal64(p, q unsafe.Pointer) bool { return *(*uint64)(p) == *(*uint64)(q) }
+func memequal128(p, q unsafe.Pointer) bool {
+	return *(*uint64)(p) == *(*uint64)(q) &&
+		*(*uint64)(unsafe.Add(p, 8)) == *(*uint64)(unsafe.Add(q, 8))
+}
+func strequal(a, b string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := 0; i < len(a); i++ {
+		if a[i] != b[i] {
 			return false
 		}
 	}

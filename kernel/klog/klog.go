@@ -4,8 +4,8 @@
 package klog
 
 import (
-	arch "kiwi/kernel/arch/x86_64"
 	"kiwi/drivers/serial"
+	arch "kiwi/kernel/arch/x86_64"
 )
 
 // Print writes s to the console.

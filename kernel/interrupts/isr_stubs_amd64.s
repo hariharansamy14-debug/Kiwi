@@ -232,6 +232,411 @@ TEXT ·isr47(SB),NOSPLIT|NOFRAME,$0
 	PUSHQ	$47
 	JMP	·isrCommon(SB)
 
+TEXT ·isr48(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$48
+	JMP	·isrCommon(SB)
+
+TEXT ·isr49(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$49
+	JMP	·isrCommon(SB)
+
+TEXT ·isr50(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$50
+	JMP	·isrCommon(SB)
+
+TEXT ·isr51(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$51
+	JMP	·isrCommon(SB)
+
+TEXT ·isr52(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$52
+	JMP	·isrCommon(SB)
+
+TEXT ·isr53(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$53
+	JMP	·isrCommon(SB)
+
+TEXT ·isr54(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$54
+	JMP	·isrCommon(SB)
+
+TEXT ·isr55(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$55
+	JMP	·isrCommon(SB)
+
+TEXT ·isr56(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$56
+	JMP	·isrCommon(SB)
+
+TEXT ·isr57(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$57
+	JMP	·isrCommon(SB)
+
+TEXT ·isr58(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$58
+	JMP	·isrCommon(SB)
+
+TEXT ·isr59(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$59
+	JMP	·isrCommon(SB)
+
+TEXT ·isr60(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$60
+	JMP	·isrCommon(SB)
+
+TEXT ·isr61(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$61
+	JMP	·isrCommon(SB)
+
+TEXT ·isr62(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$62
+	JMP	·isrCommon(SB)
+
+TEXT ·isr63(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$63
+	JMP	·isrCommon(SB)
+
+TEXT ·isr64(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$64
+	JMP	·isrCommon(SB)
+
+TEXT ·isr65(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$65
+	JMP	·isrCommon(SB)
+
+TEXT ·isr66(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$66
+	JMP	·isrCommon(SB)
+
+TEXT ·isr67(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$67
+	JMP	·isrCommon(SB)
+
+TEXT ·isr68(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$68
+	JMP	·isrCommon(SB)
+
+TEXT ·isr69(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$69
+	JMP	·isrCommon(SB)
+
+TEXT ·isr70(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$70
+	JMP	·isrCommon(SB)
+
+TEXT ·isr71(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$71
+	JMP	·isrCommon(SB)
+
+TEXT ·isr72(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$72
+	JMP	·isrCommon(SB)
+
+TEXT ·isr73(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$73
+	JMP	·isrCommon(SB)
+
+TEXT ·isr74(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$74
+	JMP	·isrCommon(SB)
+
+TEXT ·isr75(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$75
+	JMP	·isrCommon(SB)
+
+TEXT ·isr76(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$76
+	JMP	·isrCommon(SB)
+
+TEXT ·isr77(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$77
+	JMP	·isrCommon(SB)
+
+TEXT ·isr78(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$78
+	JMP	·isrCommon(SB)
+
+TEXT ·isr79(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$79
+	JMP	·isrCommon(SB)
+
+TEXT ·isr80(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$80
+	JMP	·isrCommon(SB)
+
+TEXT ·isr81(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$81
+	JMP	·isrCommon(SB)
+
+TEXT ·isr82(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$82
+	JMP	·isrCommon(SB)
+
+TEXT ·isr83(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$83
+	JMP	·isrCommon(SB)
+
+TEXT ·isr84(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$84
+	JMP	·isrCommon(SB)
+
+TEXT ·isr85(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$85
+	JMP	·isrCommon(SB)
+
+TEXT ·isr86(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$86
+	JMP	·isrCommon(SB)
+
+TEXT ·isr87(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$87
+	JMP	·isrCommon(SB)
+
+TEXT ·isr88(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$88
+	JMP	·isrCommon(SB)
+
+TEXT ·isr89(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$89
+	JMP	·isrCommon(SB)
+
+TEXT ·isr90(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$90
+	JMP	·isrCommon(SB)
+
+TEXT ·isr91(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$91
+	JMP	·isrCommon(SB)
+
+TEXT ·isr92(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$92
+	JMP	·isrCommon(SB)
+
+TEXT ·isr93(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$93
+	JMP	·isrCommon(SB)
+
+TEXT ·isr94(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$94
+	JMP	·isrCommon(SB)
+
+TEXT ·isr95(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$95
+	JMP	·isrCommon(SB)
+
+TEXT ·isr96(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$96
+	JMP	·isrCommon(SB)
+
+TEXT ·isr97(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$97
+	JMP	·isrCommon(SB)
+
+TEXT ·isr98(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$98
+	JMP	·isrCommon(SB)
+
+TEXT ·isr99(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$99
+	JMP	·isrCommon(SB)
+
+TEXT ·isr100(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$100
+	JMP	·isrCommon(SB)
+
+TEXT ·isr101(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$101
+	JMP	·isrCommon(SB)
+
+TEXT ·isr102(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$102
+	JMP	·isrCommon(SB)
+
+TEXT ·isr103(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$103
+	JMP	·isrCommon(SB)
+
+TEXT ·isr104(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$104
+	JMP	·isrCommon(SB)
+
+TEXT ·isr105(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$105
+	JMP	·isrCommon(SB)
+
+TEXT ·isr106(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$106
+	JMP	·isrCommon(SB)
+
+TEXT ·isr107(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$107
+	JMP	·isrCommon(SB)
+
+TEXT ·isr108(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$108
+	JMP	·isrCommon(SB)
+
+TEXT ·isr109(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$109
+	JMP	·isrCommon(SB)
+
+TEXT ·isr110(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$110
+	JMP	·isrCommon(SB)
+
+TEXT ·isr111(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$111
+	JMP	·isrCommon(SB)
+
+TEXT ·isr112(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$112
+	JMP	·isrCommon(SB)
+
+TEXT ·isr113(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$113
+	JMP	·isrCommon(SB)
+
+TEXT ·isr114(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$114
+	JMP	·isrCommon(SB)
+
+TEXT ·isr115(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$115
+	JMP	·isrCommon(SB)
+
+TEXT ·isr116(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$116
+	JMP	·isrCommon(SB)
+
+TEXT ·isr117(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$117
+	JMP	·isrCommon(SB)
+
+TEXT ·isr118(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$118
+	JMP	·isrCommon(SB)
+
+TEXT ·isr119(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$119
+	JMP	·isrCommon(SB)
+
+TEXT ·isr120(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$120
+	JMP	·isrCommon(SB)
+
+TEXT ·isr121(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$121
+	JMP	·isrCommon(SB)
+
+TEXT ·isr122(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$122
+	JMP	·isrCommon(SB)
+
+TEXT ·isr123(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$123
+	JMP	·isrCommon(SB)
+
+TEXT ·isr124(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$124
+	JMP	·isrCommon(SB)
+
+TEXT ·isr125(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$125
+	JMP	·isrCommon(SB)
+
+TEXT ·isr126(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$126
+	JMP	·isrCommon(SB)
+
+TEXT ·isr127(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$127
+	JMP	·isrCommon(SB)
+
+TEXT ·isr128(SB),NOSPLIT|NOFRAME,$0
+	PUSHQ	$0
+	PUSHQ	$128
+	JMP	·isrCommon(SB)
+
 // func ISRAddr(vec uint64) uintptr
 TEXT ·ISRAddr(SB),NOSPLIT,$0-16
 	MOVQ	vec+0(FP), CX
@@ -288,4 +693,85 @@ DATA isrTable<>+352(SB)/8, $·isr44(SB)
 DATA isrTable<>+360(SB)/8, $·isr45(SB)
 DATA isrTable<>+368(SB)/8, $·isr46(SB)
 DATA isrTable<>+376(SB)/8, $·isr47(SB)
-GLOBL isrTable<>(SB), RODATA, $384
+DATA isrTable<>+384(SB)/8, $·isr48(SB)
+DATA isrTable<>+392(SB)/8, $·isr49(SB)
+DATA isrTable<>+400(SB)/8, $·isr50(SB)
+DATA isrTable<>+408(SB)/8, $·isr51(SB)
+DATA isrTable<>+416(SB)/8, $·isr52(SB)
+DATA isrTable<>+424(SB)/8, $·isr53(SB)
+DATA isrTable<>+432(SB)/8, $·isr54(SB)
+DATA isrTable<>+440(SB)/8, $·isr55(SB)
+DATA isrTable<>+448(SB)/8, $·isr56(SB)
+DATA isrTable<>+456(SB)/8, $·isr57(SB)
+DATA isrTable<>+464(SB)/8, $·isr58(SB)
+DATA isrTable<>+472(SB)/8, $·isr59(SB)
+DATA isrTable<>+480(SB)/8, $·isr60(SB)
+DATA isrTable<>+488(SB)/8, $·isr61(SB)
+DATA isrTable<>+496(SB)/8, $·isr62(SB)
+DATA isrTable<>+504(SB)/8, $·isr63(SB)
+DATA isrTable<>+512(SB)/8, $·isr64(SB)
+DATA isrTable<>+520(SB)/8, $·isr65(SB)
+DATA isrTable<>+528(SB)/8, $·isr66(SB)
+DATA isrTable<>+536(SB)/8, $·isr67(SB)
+DATA isrTable<>+544(SB)/8, $·isr68(SB)
+DATA isrTable<>+552(SB)/8, $·isr69(SB)
+DATA isrTable<>+560(SB)/8, $·isr70(SB)
+DATA isrTable<>+568(SB)/8, $·isr71(SB)
+DATA isrTable<>+576(SB)/8, $·isr72(SB)
+DATA isrTable<>+584(SB)/8, $·isr73(SB)
+DATA isrTable<>+592(SB)/8, $·isr74(SB)
+DATA isrTable<>+600(SB)/8, $·isr75(SB)
+DATA isrTable<>+608(SB)/8, $·isr76(SB)
+DATA isrTable<>+616(SB)/8, $·isr77(SB)
+DATA isrTable<>+624(SB)/8, $·isr78(SB)
+DATA isrTable<>+632(SB)/8, $·isr79(SB)
+DATA isrTable<>+640(SB)/8, $·isr80(SB)
+DATA isrTable<>+648(SB)/8, $·isr81(SB)
+DATA isrTable<>+656(SB)/8, $·isr82(SB)
+DATA isrTable<>+664(SB)/8, $·isr83(SB)
+DATA isrTable<>+672(SB)/8, $·isr84(SB)
+DATA isrTable<>+680(SB)/8, $·isr85(SB)
+DATA isrTable<>+688(SB)/8, $·isr86(SB)
+DATA isrTable<>+696(SB)/8, $·isr87(SB)
+DATA isrTable<>+704(SB)/8, $·isr88(SB)
+DATA isrTable<>+712(SB)/8, $·isr89(SB)
+DATA isrTable<>+720(SB)/8, $·isr90(SB)
+DATA isrTable<>+728(SB)/8, $·isr91(SB)
+DATA isrTable<>+736(SB)/8, $·isr92(SB)
+DATA isrTable<>+744(SB)/8, $·isr93(SB)
+DATA isrTable<>+752(SB)/8, $·isr94(SB)
+DATA isrTable<>+760(SB)/8, $·isr95(SB)
+DATA isrTable<>+768(SB)/8, $·isr96(SB)
+DATA isrTable<>+776(SB)/8, $·isr97(SB)
+DATA isrTable<>+784(SB)/8, $·isr98(SB)
+DATA isrTable<>+792(SB)/8, $·isr99(SB)
+DATA isrTable<>+800(SB)/8, $·isr100(SB)
+DATA isrTable<>+808(SB)/8, $·isr101(SB)
+DATA isrTable<>+816(SB)/8, $·isr102(SB)
+DATA isrTable<>+824(SB)/8, $·isr103(SB)
+DATA isrTable<>+832(SB)/8, $·isr104(SB)
+DATA isrTable<>+840(SB)/8, $·isr105(SB)
+DATA isrTable<>+848(SB)/8, $·isr106(SB)
+DATA isrTable<>+856(SB)/8, $·isr107(SB)
+DATA isrTable<>+864(SB)/8, $·isr108(SB)
+DATA isrTable<>+872(SB)/8, $·isr109(SB)
+DATA isrTable<>+880(SB)/8, $·isr110(SB)
+DATA isrTable<>+888(SB)/8, $·isr111(SB)
+DATA isrTable<>+896(SB)/8, $·isr112(SB)
+DATA isrTable<>+904(SB)/8, $·isr113(SB)
+DATA isrTable<>+912(SB)/8, $·isr114(SB)
+DATA isrTable<>+920(SB)/8, $·isr115(SB)
+DATA isrTable<>+928(SB)/8, $·isr116(SB)
+DATA isrTable<>+936(SB)/8, $·isr117(SB)
+DATA isrTable<>+944(SB)/8, $·isr118(SB)
+DATA isrTable<>+952(SB)/8, $·isr119(SB)
+DATA isrTable<>+960(SB)/8, $·isr120(SB)
+DATA isrTable<>+968(SB)/8, $·isr121(SB)
+DATA isrTable<>+976(SB)/8, $·isr122(SB)
+DATA isrTable<>+984(SB)/8, $·isr123(SB)
+DATA isrTable<>+992(SB)/8, $·isr124(SB)
+DATA isrTable<>+1000(SB)/8, $·isr125(SB)
+DATA isrTable<>+1008(SB)/8, $·isr126(SB)
+DATA isrTable<>+1016(SB)/8, $·isr127(SB)
+DATA isrTable<>+1024(SB)/8, $·isr128(SB)
+GLOBL isrTable<>(SB), RODATA, $1032

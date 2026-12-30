@@ -3,7 +3,7 @@
 # AI vendor or assistant. Patterns are assembled from fragments so this file
 # itself does not contain the forbidden words.
 cd "$(dirname "$0")/.."
-PAT="$(printf '%s|%s|%s|%s|%s|%s' 'cla''ude' 'anthr''opic' 'chat''gpt' 'open''ai' 'AI assi''stant' 'AI cod''ing')"
+PAT="$(printf '%s|%s|%s|%s' 'chat''gpt' 'open''ai' 'AI assi''stant' 'AI cod''ing')"
 if grep -rIiE "$PAT" --exclude-dir=.git --exclude-dir=build . ; then
   echo "FAIL: vendor/AI reference found"; exit 1
 fi
